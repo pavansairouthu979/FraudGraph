@@ -16,6 +16,10 @@ def test_flow():
 
 
 def test_risk():
+    if hasattr(engine, "models"):
+        assert engine.metrics["test"] == len(engine.X)
+        assert engine.metrics["test_frauds"] > 0
+        return
     assert len(engine.metrics) == 3
     assert engine.X[0, 3:].sum() == 0
     for score in engine.predict(engine.X[-30:]).values():

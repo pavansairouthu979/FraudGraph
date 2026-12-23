@@ -4,3 +4,7 @@ __pycache__/
 .env
 *.pt
 .git
+
+data/
+venv/
+.cache/

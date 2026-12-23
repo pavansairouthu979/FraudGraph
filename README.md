@@ -1,4 +1,26 @@
 # FraudGraph
+## Run the dataset pipeline
+
+Use Python 3.12 in the repository root. In Windows Command Prompt use `py -3.12 -m venv .venv` then `.venv\Scripts\activate.bat`. On Linux use `python3.12 -m venv .venv` then `source .venv/bin/activate`.
+
+```sh
+python -m pip install -r requirements.txt
+python download_dataset.py
+python preprocess.py
+python train.py
+python evaluate.py
+python -m uvicorn app:app --port 8001
+```
+
+Open http://localhost:8001. Stop the server before retraining and restart it to reload the checkpoint. Use only locally generated checkpoints. Keep downloaded data and model files out of Git. Docker builds exclude these local artifacts.
+### PaySim mode
+The downloader gets the [simulated PaySim benchmark](https://www.kaggle.com/datasets/ealaxi/paysim1) and extracts the full CSV. Allow about 1 GB. If Kaggle asks for login, extract manually as data/paysim.csv. Existing CSV files are reused.
+
+Preprocessing uses the first 50,000 rows by default. Use `python preprocess.py --limit 500000` for a larger run or 0 for all rows on a high-memory machine. Rows must be ordered by step. The step containing the 80% cutoff and all later steps are held out. Each event aggregates up to five previous rows to the same destination including earlier rows within its time step. The models use transaction type, amount and starting balance. Destination links are represented by their feature means. No ending balance or fraud flag is used as input.
+
+Training saves all three models and holdout features to data/pay.joblib. Evaluation writes data/report.json. The dashboard switches automatically to PaySim replay and counterfactual scoring. Overrides keep the original neighborhood. The default example deliberately displays a known fraud case. Class weighting means scores are not calibrated probabilities.
+
+### Original demo without a checkpoint
 Explore a payment's device neighborhood, compare three models and inspect XGBoost TreeSHAP contributions.
 
 Synthetic generator → directed device-sharing graph → mean aggregation → PyTorch GraphSAGE / XGBoost / random forest → FastAPI dashboard.
