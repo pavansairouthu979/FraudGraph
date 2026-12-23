@@ -27,3 +27,12 @@ Seed 17 reference run on CPU, average precision by model
 - GraphSAGE 0.484
 - XGBoost 0.474
 - Random forest 0.470
+
+### Browser verification
+With the API running, install Playwright in the same environment and run the browser smoke test.
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python browser_smoke.py 8000
+```
+The check submits the example, reloads the session and checks for horizontal overflow at 390px.
