@@ -1,4 +1,22 @@
 # FraudGraph
+## Notebook walkthrough
+
+| Run in order | What to inspect |
+| --- | --- |
+| [01 · Explore PaySim](notebooks/01_EDA.ipynb) | Fraud frequency, transaction types and correlations |
+| [02 · Train models](notebooks/02_Model_Training.ipynb) | Chronological split, destination history and model training |
+| [03 · Evaluate predictions](notebooks/03_Model_Evaluation.ipynb) | Precision, recall, false alarms and confusion matrices |
+
+Activate a Python 3.12 virtual environment in the project root, then run
+
+```sh
+python -m pip install -r requirements-notebooks.txt
+python -m jupyterlab
+```
+
+Open the notebooks in order and select **Run All Cells** in each. In VS Code, install the Jupyter extension and select the same environment as the kernel. The first two notebooks reuse data/paysim.csv or invoke the downloader. If Kaggle requires login, follow the manual CSV instructions below.
+
+The default example reads 50,000 simulated payments. Change `limit` in both 01 and 02 for a larger sample. Notebook 03 reads the checkpoint produced by 02. Notebook artifacts go in `data/notebook_run/data/` and stay separate from the dashboard. Use the command-line pipeline below to train the dashboard model.
 ## Run the dataset pipeline
 
 Use Python 3.12 in the repository root. In Windows Command Prompt use `py -3.12 -m venv .venv` then `.venv\Scripts\activate.bat`. On Linux use `python3.12 -m venv .venv` then `source .venv/bin/activate`.
