@@ -5,6 +5,7 @@ numpy==2.3.5
 scikit-learn==1.8.0
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.8.0+cpu
-xgboost-cpu==3.1.2
+xgboost-cpu==3.1.2; sys_platform == 'linux'
+xgboost==3.1.2; sys_platform != 'linux'
 pytest>=8,<10
 requests>=2.32,<3
