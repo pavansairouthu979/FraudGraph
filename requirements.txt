@@ -1,0 +1,9 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+httpx>=0.28,<0.29
+numpy==2.3.5
+scikit-learn==1.8.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+xgboost-cpu==3.1.2
+pytest>=8,<10
